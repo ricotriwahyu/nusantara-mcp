@@ -1,4 +1,4 @@
-# nusantara-mcp ðŸ‡®ðŸ‡©
+# nusantara-mcp 🇮🇩
 
 [![CI](https://github.com/ricotriwahyu/nusantara-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ricotriwahyu/nusantara-mcp/actions/workflows/ci.yml)
 ![MCP](https://img.shields.io/badge/MCP-server-6E56CF)
@@ -8,20 +8,24 @@
 An [MCP](https://modelcontextprotocol.io) server that gives AI assistants such as Claude,
 Cursor and VS Code live **Indonesian public data**:
 
-- ðŸŒ‹ **Earthquakes** from BMKG: the latest quake, recent M5+ quakes, felt quakes with MMI
+- 🌋 **Earthquakes** from BMKG: the latest quake, recent M5+ quakes, felt quakes with MMI
   intensity, and distance from your location.
-- ðŸŒ¦ï¸ **Weather forecasts** from BMKG: 3 days in 3-hour steps for villages (kelurahan/desa)
+- 🌦️ **Weather forecasts** from BMKG: 3 days in 3-hour steps for villages (kelurahan/desa)
   across Indonesia.
-- ðŸ—ºï¸ **Region codes** (kode wilayah Kemendagri): resolve "Beji, Depok" to the village code
-  the forecast needs, or browse provinces â†’ regencies â†’ districts â†’ villages.
+- 🗺️ **Region codes** (kode wilayah Kemendagri): resolve "Beji, Depok" to the village code
+  the forecast needs, or browse provinces → regencies → districts → villages.
+
+![Two tool calls with live BMKG data: the latest earthquake with distance from Depok, and a 3-hourly weather forecast for a village in Depok](docs/demo.png)
+
+<sub>Real output from the server, captured on 16 Dec 2026.</sub>
 
 Example conversation:
 
 > **You:** Is it going to rain in Beji, Depok tonight? And were there any earthquakes near me this week?
 >
-> **Claude:** *calls `find_region_code` â†’ `weather_forecast` â†’ `earthquake_felt`*: Beji has
-> light rain from 19:00 (24 Â°C, humidity 92%)â€¦ The closest felt quake was M4.1, 98 km
-> southwest of Sukabumiâ€¦
+> **Claude:** *calls `find_region_code` → `weather_forecast` → `earthquake_felt`*: Beji has
+> light rain from 19:00 (24 °C, humidity 92%)… The closest felt quake was M4.1, 98 km
+> southwest of Sukabumi…
 
 ## Tools
 
@@ -31,8 +35,8 @@ Example conversation:
 | `earthquake_recent` | The 15 latest M5.0+ quakes. Filter by `min_magnitude` or by `radius_km` around a point. |
 | `earthquake_felt` | The 15 latest quakes people felt, with MMI intensity per area. Same filters. |
 | `weather_forecast` | BMKG 3-day forecast for a village code: temperature, conditions (ID + EN), humidity, wind, rainfall. Grouped by day with a daily summary. |
-| `find_region_code` | City/regency + optional district + village name â†’ village codes (fuzzy: "Depok", "Kota Depok" and "DEPOK" all match). |
-| `list_regions` | Browse the administrative hierarchy by code (`32` â†’ regencies of Jawa Barat). |
+| `find_region_code` | City/regency + optional district + village name → village codes (fuzzy: "Depok", "Kota Depok" and "DEPOK" all match). |
+| `list_regions` | Browse the administrative hierarchy by code (`32` → regencies of Jawa Barat). |
 
 All tools are read-only (`readOnlyHint`), and every answer cites its source.
 
@@ -48,7 +52,7 @@ claude mcp add nusantara -- npx -y github:ricotriwahyu/nusantara-mcp
 
 ### Claude Desktop
 
-Add this to `claude_desktop_config.json` (Settings â†’ Developer â†’ Edit Config):
+Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config):
 
 ```json
 {
@@ -98,13 +102,13 @@ Try it in the MCP Inspector with `npm run inspect`.
 
 ```
 src/
-â”œâ”€â”€ index.ts     # stdio entry point
-â”œâ”€â”€ server.ts    # tool definitions (zod schemas, annotations)
-â”œâ”€â”€ bmkg.ts      # earthquake + weather client and normalisation
-â”œâ”€â”€ wilayah.ts   # region codes, fuzzy name matching
-â”œâ”€â”€ http.ts      # fetch with timeout, TTL cache, in-flight de-dup
-â”œâ”€â”€ format.ts    # text output for the model
-â””â”€â”€ geo.ts       # haversine distance, coordinate parsing
+├── index.ts     # stdio entry point
+├── server.ts    # tool definitions (zod schemas, annotations)
+├── bmkg.ts      # earthquake + weather client and normalisation
+├── wilayah.ts   # region codes, fuzzy name matching
+├── http.ts      # fetch with timeout, TTL cache, in-flight de-dup
+├── format.ts    # text output for the model
+└── geo.ts       # haversine distance, coordinate parsing
 ```
 
 ## Data sources and attribution
@@ -126,5 +130,5 @@ tsunami warnings, always follow BMKG's official channels.
 
 ## License
 
-MIT Â© Rico Tri Wahyu
+MIT © Rico Tri Wahyu
 
